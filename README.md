@@ -22,8 +22,7 @@ It integrates keypad-based password authentication, Real-Time Clock (RTC) schedu
 - Improve laboratory safety, security, and energy efficiency.
 
 ## ⚙️ Hardware Connections
-![Hardware Connections](hardware-connection.png)
-
+![Hardware Connections](hardware-connections.png)
 ## ⚙️ Hardware Requirements
 | Component | Purpose |
 |---|---|
