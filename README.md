@@ -45,6 +45,8 @@ It integrates keypad-based password authentication, Real-Time Clock (RTC) schedu
 
 The LPC2148 acts as the central controller and coordinates all input and output peripherals.
 
+![Block Diagram](block_diagram.png)
+
 ```text
        4×4 Keypad       RTC Module
             |               |
