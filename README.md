@@ -51,7 +51,7 @@ The LPC2148 acts as the central controller and coordinates all input and output 
 
 ### 1. Password Authentication
 - The user enters a password using the 4×4 keypad.
-- The controller verifies the entered password.
+- The LPC2148 controller verifies the entered password.
 - Access is provided only after successful authentication.
 
 ### 2. RTC-Based Scheduling
@@ -59,10 +59,12 @@ The LPC2148 acts as the central controller and coordinates all input and output 
 - The controller checks the current time against predefined laboratory operating hours.
 - Equipment operation is restricted outside the permitted schedule.
 
-### 3. IR Remote Control
-- A standard TV remote is used to send infrared commands.
-- The TSOP1738 receiver detects the incoming IR signals.
-- The LPC2148 processes the received commands and controls the connected equipment.
+### 3. IR Remote Control Using RC5 Protocol
+- A standard TV remote is used to transmit infrared commands using the **RC5 communication protocol**.
+- The **TSOP1738 IR receiver** detects the incoming 38 kHz modulated infrared signals.
+- The RC5 protocol uses **14-bit Manchester encoding** to transmit command data.
+- The LPC2148 decodes the received RC5 signals and processes the corresponding commands.
+- Based on the decoded command, the controller operates the connected equipment.
 
 ### 4. LCD and Status Indication
 - The LCD displays time, authentication status, equipment status, and system messages.
@@ -70,9 +72,10 @@ The LPC2148 acts as the central controller and coordinates all input and output 
 - The buzzer provides audio alerts.
 
 ### 5. External Interrupts
+
 Two external interrupts are implemented:
 
-- **Emergency Shutdown:** Provides immediate response to an emergency switch activation and stops the connected equipment.
+- **Emergency Shutdown:** Provides an immediate response to an emergency switch activation and stops the connected equipment.
 - **RTC Configuration:** Allows administrators to enter RTC editing mode and update date and time settings.
 
 ## ✨ Key Features
