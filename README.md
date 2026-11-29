@@ -41,7 +41,7 @@ It integrates keypad-based password authentication, Real-Time Clock (RTC) schedu
 - Flash Magic
 - LPC2148 device support
 
-## 🏗️ System Architecture
+## 🏗️ Project Flow Chart
 
 The LPC2148 acts as the central controller and coordinates all input and output peripherals.
 
