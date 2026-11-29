@@ -141,7 +141,7 @@ The project demonstrates the practical application of **ARM7 microcontrollers, E
 
 ## 👩‍💻 Technologies Used
 
-`Embedded C` `ARM7` `LPC2148` `RTC` `IR Communication` `TSOP1738` `UART` `LCD Interfacing` `External Interrupts`
+`Embedded C` `ARM7` `LPC2148` `RTC` `IR Communication` `TSOP1738-RC5 Protocol` `UART` `LCD Interfacing` `External Interrupts`
 
 **Project:** SmartLab Guardian – Secure and Automated Laboratory Control System
 
