@@ -89,35 +89,6 @@ Two external interrupts are implemented:
 - RTC configuration through an external interrupt
 - Centralized laboratory equipment control
 
-## 📂 Project Structure
-
-```text
-SmartLab-Guardian/
-│
-├── Source_Code/
-│   ├── main.c
-│   ├── lcd.c
-│   ├── kpm.c
-│   ├── rtc.c
-│   ├── delay.c
-│   └── interrupt.c
-│
-├── Header_Files/
-│   ├── lcd.h
-│   ├── kpm.h
-│   ├── rtc.h
-│   ├── delay.h
-│   └── defines.h
-│
-├── Documentation/
-│   ├── Project_Abstract.pdf
-│   └── Project_Report.pdf
-│
-└── README.md
-```
-
-*Note: Update the folder and file names according to your actual GitHub project structure.*
-
 ## 🚀 Applications
 
 - Educational laboratories
