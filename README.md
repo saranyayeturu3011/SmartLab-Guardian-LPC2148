@@ -47,36 +47,6 @@ The LPC2148 acts as the central controller and coordinates all input and output 
 
 ![Block Diagram](block_diagram.png)
 
-```text
-       4×4 Keypad       RTC Module
-            |               |
-            v               v
-       +-------------------------+
-       |                         |
-       |       LPC2148           |
-
-       |     ARM7 Controller     |
-       |                         |
-       +-------------------------+
-            ^               |
-            |               |
-       TSOP1738 IR          |
-       Receiver             |
-            ^               v
-            |           +------------+
-        TV Remote       |   Outputs  |
-                        +------------+
-                         |    |    |
-                        LCD  LEDs Buzzer
-                              |
-                         Relay Drivers
-
-       External Interrupt Switches
-                  |
-                  v
-               LPC2148
-```
-
 ## 🔄 Working Principle
 
 ### 1. Password Authentication
