@@ -4,7 +4,7 @@
  * Function: delay_us
  * Description: Generates an approximate blocking delay in microseconds using a software
  *              decrement loop calibrated for a 60 MHz CPU clock (CCLK) on the LPC21xx
- *              (12 loop iterations ˜ 1 microsecond).
+ *              (12 loop iterations Ëœ 1 microsecond).
  * Parameters:
  *   dly_Us - Number of microseconds to delay
  */
@@ -18,7 +18,7 @@ void delay_us(u32 dly_Us)
  * Function: delay_ms
  * Description: Generates an approximate blocking delay in milliseconds using a software
  *              decrement loop calibrated for a 60 MHz CPU clock (CCLK) on the LPC21xx
- *              (12,000 loop iterations ˜ 1 millisecond).
+ *              (12,000 loop iterations Ëœ 1 millisecond).
  * Parameters:
  *   dly_Ms - Number of milliseconds to delay
  */
@@ -32,7 +32,7 @@ void delay_ms(u32 dly_Ms)
  * Function: delay_s
  * Description: Generates an approximate blocking delay in seconds using a software
  *              decrement loop calibrated for a 60 MHz CPU clock (CCLK) on the LPC21xx
- *              (12,000,000 loop iterations ˜ 1 second).
+ *              (12,000,000 loop iterations Ëœ 1 second).
  * Parameters:
  *   dly_S - Number of seconds to delay
  */
