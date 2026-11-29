@@ -58,10 +58,10 @@ The LPC2148 acts as the central controller and coordinates all input and output 
        +-------------------------+
             ^               |
             |               |
-       TSOP1738 IR           |
-       Receiver              |
+       TSOP1738 IR          |
+       Receiver             |
             ^               v
-            |          +------------+
+            |           +------------+
         TV Remote       |   Outputs  |
                         +------------+
                          |    |    |
