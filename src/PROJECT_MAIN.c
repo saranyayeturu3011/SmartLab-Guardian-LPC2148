@@ -108,7 +108,7 @@ INITIAL :	rtc_stop=0;       // Re-entry label after interrupts; enable live RTC 
 
 					// Poll for RC5 infrared signal from TSOP1738 receiver
 					if(readrc5(&address, &command, &toggle))
-	        {
+	       			 {
 						 	rtc_stop=1;             // Pause RTC LCD refresh to show device control status
 			                DeviceControl(command); // Control devices based on received IR command
 							if(back_rtc==1)
@@ -117,7 +117,7 @@ INITIAL :	rtc_stop=0;       // Re-entry label after interrupts; enable live RTC 
 								//goto INITIAL;
 								continue;
 							}
-	         }
+	               	 }
 				}
 
 				// Handle Emergency Interrupt (EINT1 -> flag == 2)
@@ -128,6 +128,8 @@ INITIAL :	rtc_stop=0;       // Re-entry label after interrupts; enable live RTC 
 					CmdLCD(CLEAR_LCD);
 					CmdLCD(GOTO_LINE1_POS0);
 					StrLCD("EMERGENCY");
+					CmdLCD(GOTO_LINE2_POS0);
+					StrLCD("DEVICES OFF");
 					// Turn OFF LEDs
 					IOCLR0 = DEVICE1 | DEVICE2;
 					delay_s(1);
