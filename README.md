@@ -21,7 +21,7 @@ It integrates keypad-based password authentication, Real-Time Clock (RTC) schedu
 - Implement external interrupts for emergency shutdown and RTC configuration.
 - Improve laboratory safety, security, and energy efficiency.
 
-## ⚙️ Hardware Connections
+## ⚙️ Block Diagram
 ![Hardware Connections](hardware_wiring.jpeg)
 ## ⚙️ Hardware Requirements
 | Component | Purpose |
