@@ -48,7 +48,7 @@ It integrates keypad-based password authentication, Real-Time Clock (RTC) schedu
 
 The LPC2148 acts as the central controller and coordinates all input and output peripherals.
 
-![Block Diagram](block_diagram.png)
+![Block Diagram](smartlab_flowchart.png)
 
 ## 🔄 Working Principle
 
