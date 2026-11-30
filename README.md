@@ -44,6 +44,22 @@ It integrates keypad-based password authentication, Real-Time Clock (RTC) schedu
 - Flash Magic
 - LPC2148 device support
 
+## 🔌 Hardware Pin Connections
+
+| Hardware Component | LPC2148 Pin | Description |
+|---|---|---|
+| TSOP1738 IR Receiver | P0.20 | Receives decoded infrared signal from the TV remote |
+| 4×4 Keypad | P1.18 – P1.25 | Password entry and user interaction |
+| LCD Data Pins | P0.8 – P0.15 | Transfers data and commands to the LCD |
+| LCD RS | P0.16 | Selects command or data register |
+| LCD EN | P0.17 | Enables LCD data/command transfer |
+| Device 1 | P0.28 | Controls Device 1 |
+| Device 2 | P0.25 | Controls Device 2 |
+| Buzzer | P1.17 | Audio alert indication |
+| EINT0 | P0.1 | RTC configuration interrupt |
+| EINT1 | P0.3 | Emergency shutdown interrupt |
+
+
 ## 🏗️ Project Flow Chart
 
 The LPC2148 acts as the central controller and coordinates all input and output peripherals.
@@ -52,34 +68,68 @@ The LPC2148 acts as the central controller and coordinates all input and output 
 
 ## 🔄 Working Principle
 
-### 1. Password Authentication
-- The user enters a password using the 4×4 keypad.
-- The LPC2148 controller verifies the entered password.
-- Access is provided only after successful authentication.
+### 1. Password Authentication Using 4×4 Keypad
+- The user enters the access password using the 4×4 matrix keypad interfaced with the LPC2148 microcontroller.
+- The microcontroller reads the keypad inputs and compares the entered password with the predefined password stored in the program.
+- If the password is incorrect, the system prompts the user to try again and repeats the authentication process.
+- If the password is correct, the LCD displays a welcome or authentication-success message, and the controller proceeds to check the laboratory operating schedule.
 
-### 2. RTC-Based Scheduling
-- The RTC maintains the current date and time.
-- The controller checks the current time against predefined laboratory operating hours.
-- Equipment operation is restricted outside the permitted schedule.
+### 2. RTC-Based Laboratory Scheduling
+- The Real-Time Clock (RTC) maintains the current date and time, allowing the system to monitor laboratory operating hours.
+- The LPC2148 reads the current RTC time and compares it with the predefined laboratory start time and end time.
+- If the current time falls within the permitted laboratory schedule, access is granted, and the system initializes the device status for operation.
+- If the current time falls outside the specified boundaries, the LCD displays **LAB TIME OVER – ACCESS DENIED**, and laboratory access is restricted.
+- The RTC continuously supports time monitoring to ensure that equipment operation follows the configured laboratory schedule.
 
 ### 3. IR Remote Control Using RC5 Protocol
-- A standard TV remote is used to transmit infrared commands using the **RC5 communication protocol**.
-- The **TSOP1738 IR receiver** detects the incoming 38 kHz modulated infrared signals.
-- The RC5 protocol uses **14-bit Manchester encoding** to transmit command data.
-- The LPC2148 decodes the received RC5 signals and processes the corresponding commands.
-- Based on the decoded command, the controller operates the connected equipment.
+- A standard TV remote is used to transmit infrared commands to control the connected laboratory equipment.
+- The TSOP1738 IR receiver detects the incoming infrared signals modulated at approximately 38 kHz and provides the demodulated signal to the LPC2148.
+- The system uses the RC5 infrared communication protocol to decode remote commands.
+- RC5 transmits information using a 14-bit frame consisting of two start bits, a toggle bit, five address bits, and six command bits.
+- The received command is decoded by the microcontroller, and the corresponding operation is performed on the connected devices.
+- Valid remote commands are used to control the equipment, while invalid or unrecognized commands are ignored, allowing the system to continue its RTC monitoring operation.
 
-### 4. LCD and Status Indication
-- The LCD displays time, authentication status, equipment status, and system messages.
-- LEDs indicate the operating condition of the system.
-- The buzzer provides audio alerts.
+### 4. RC5 Manchester Encoding
+- The RC5 protocol uses **Manchester encoding**, also known as bi-phase encoding, to represent binary data in the infrared communication frame.
+- Each bit is transmitted over a fixed bit period divided into two equal halves, with a transition occurring in the middle of the bit period.
+- The direction of the mid-bit transition represents the logical value of the bit. In the commonly used RC5 convention, a high-to-low transition represents logic 1, while a low-to-high transition represents logic 0.
+- The Manchester encoding technique provides synchronization and allows the receiver to distinguish between transmitted binary bits based on signal transitions.
+- RC5 uses a bit period of approximately 1.778 ms, with each half-bit lasting approximately 889 µs.
+- The LPC2148 processes the received signal transitions and timing intervals to reconstruct the 14-bit RC5 frame.
+- After decoding, the address and command fields are interpreted to determine the intended remote operation.
 
-### 5. External Interrupts
+### 5. LCD and Status Indication
+- The LCD is used to display system information such as the project welcome message, authentication status, RTC date and time, access status, and equipment-control messages.
+- During password authentication, the LCD provides feedback regarding the entered password and authentication result.
+- During RTC monitoring, it displays the current date and time and relevant laboratory access messages.
+- LEDs provide visual indications of the system or equipment operating status.
+- The buzzer generates an audio alert during emergency-related operations to notify the user of the system's response.
 
-Two external interrupts are implemented:
+### 6. External Interrupt Handling
+Two external interrupts are implemented in the LPC2148 to handle specific system operations.
 
-- **Emergency Shutdown:** Provides an immediate response to an emergency switch activation and stops the connected equipment.
-- **RTC Configuration:** Allows administrators to enter RTC editing mode and update date and time settings.
+**EINT0 – RTC Configuration:**
+- EINT0 is used to enter RTC configuration mode.
+- When the interrupt is triggered, the LCD displays the configuration menu.
+- The administrator can modify the laboratory start time and end time through the RTC editing function.
+- After updating the boundaries, the controller reads the current RTC time and compares it with the newly configured schedule.
+- If the current time is within the updated boundaries, laboratory access is permitted according to the schedule.
+- If the current time is outside the updated boundaries, the LCD displays **LAB CLOSED**, and the system continues RTC monitoring.
+
+**EINT1 – Emergency Shutdown:**
+- EINT1 is used to initiate emergency shutdown operations.
+- When the emergency interrupt is triggered, the LPC2148 immediately initiates the programmed emergency response.
+- The connected Device 1 and Device 2 are switched OFF.
+- The buzzer is activated to provide an audio alert.
+- The LCD displays the emergency status, indicating that the system has entered emergency handling mode.
+
+### 7. Continuous Monitoring and Remote Operation
+- The system continuously monitors RTC timing and interrupt conditions during operation.
+- When an external interrupt is triggered, the corresponding RTC configuration or emergency operation is executed.
+- When no external interrupt is active, the system checks for commands received from the TV remote.
+- If a valid remote command is detected, the corresponding device-control operation is performed.
+- If the received command is invalid or no remote command is detected, the system continues RTC monitoring without performing an unintended device operation.
+- This continuous monitoring mechanism enables scheduled laboratory access, remote equipment control, RTC configuration, and emergency handling within a single embedded system.
 
 ## ✨ Key Features
 
@@ -94,11 +144,13 @@ Two external interrupts are implemented:
 
 ## 🚀 Applications
 
-- Educational laboratories
-- Engineering and research laboratories
-- Industrial training facilities
-- Equipment testing centers
-- Smart campus automation systems
+- 🧪 **Educational Laboratories** – Helps manage laboratory access, monitor operating hours, and control laboratory equipment through password authentication and remote operation.
+- 🔬 **Engineering & Research Laboratories** – Provides scheduled equipment control, emergency shutdown functionality, and centralized monitoring for laboratory environments.
+- 🏭 **Industrial Training Facilities** – Supports controlled operation of training equipment with time-based access management and emergency handling.
+- ⚙️ **Equipment Testing Centers** – Enables remote control of connected equipment, monitoring of operating status, and restriction of operation outside predefined time boundaries.
+- 🎓 **Smart Campus Automation** – Can serve as a foundation for automated laboratory management and smart infrastructure control within educational institutions.
+- 🔐 **Restricted Access Workspaces** – Demonstrates password-based access control combined with RTC scheduling to manage equipment usage during permitted operating hours.
+- 🚨 **Safety-Oriented Control Systems** – Illustrates the integration of emergency interrupts, buzzer alerts, and equipment shutdown mechanisms in embedded control applications.
 
 ## 🔮 Future Enhancements
 
@@ -110,11 +162,14 @@ Two external interrupts are implemented:
 
 ## 🎓 Conclusion
 
-SmartLab Guardian provides a secure and automated approach to laboratory management by combining password authentication, RTC-based scheduling, infrared remote control, and interrupt-driven safety mechanisms.
+SmartLab Guardian presents a secure, efficient, and automated approach to laboratory management by integrating password-based authentication, RTC-based time scheduling, infrared remote control, and interrupt-driven safety mechanisms. The system ensures that laboratory access and device operation are managed according to predefined time boundaries, while providing a simple interface for user interaction and monitoring.
 
-The project demonstrates the practical application of **ARM7 microcontrollers, Embedded C programming, peripheral interfacing, RTC communication, infrared communication, and hardware interrupts** in a real-world automation system.
+By using the **4×4 keypad**, the system implements password-based authentication, while the **RTC module** enables time-based laboratory access and continuous schedule monitoring. The **TSOP1738 IR receiver** allows wireless device control through a TV remote using the RC5 protocol, including Manchester encoding for signal transmission and decoding. The **LCD** provides system messages, time information, and device status, while LEDs and a buzzer offer visual and audio indications.
 
----
+The implementation of **EINT0 and EINT1** further enhances the system by enabling RTC configuration and emergency shutdown operations. These interrupt-based mechanisms allow the system to respond to specific user actions and safety requirements without relying solely on continuous polling.
+
+This project demonstrates the practical application of **ARM7 (LPC2148) microcontroller programming, Embedded C, GPIO interfacing, RTC communication, infrared communication, LCD interfacing, and hardware interrupts** in an embedded automation system.
+Overall, this project highlights the role of embedded systems in building smarter, safer, and more efficient laboratory environments.
 
 ## 👩‍💻 Technologies Used
 
