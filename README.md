@@ -130,7 +130,19 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 - If a valid remote command is detected, the corresponding device-control operation is performed.
 - If the received command is invalid or no remote command is detected, the system continues RTC monitoring without performing an unintended device operation.
 - This continuous monitoring mechanism enables scheduled laboratory access, remote equipment control, RTC configuration, and emergency handling within a single embedded system.
+## 📸 Project Output Images
 
+[📥 Download All Output Images (ZIP)](./output_images.zip)
+## Project Output Screenshots
+
+### Pass Fail
+![passfail](output_images/pass_fail.png)
+
+### Pass Success
+![passsuccess](output_images/pass_success.png)
+
+### ATM Blocked
+![ATM Blocked](images/atm_blocked.png)
 ## ✨ Key Features
 
 - Password-based access control
