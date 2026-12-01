@@ -152,7 +152,7 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 ![RTC_hour](./output/hour_1.jpg)
 
 ### RTC Sec
-![RTC_sec](./output/sec_invalid.jpg)
+![RTC_sec](./output/sec_invalid.png)
 
 ### Device Status
 ![device_status](./output/device_status.jpg)
