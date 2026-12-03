@@ -138,10 +138,10 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 ### New Password
 ![Pass new](./output/new_pass.png)
 ### Lab Access Denied
-![Lab_Denied](./output/access_denied.jpg)
+![Lab_Denied](./output/access_denied.png)
 
 ### Password Success
-![Pass Success](./output/pass_success.png)
+![Pass_Success](./output/pass_success.png)
 
 ### Emergency
 ![Emergency](./output/emergency.png)
@@ -153,11 +153,14 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 ![RTC_hour](./output/hr.png)
 
 ### RTC Sec
-![RTC_sec](./output/sec_invalid.png)
-
+![RTC_sec](./output/sec.png)
+![RTC_sec](./output/sec_.png)
+![RTC_sec](./output/invalid_sec.png)
 ### Device Status
-![device_status](./output/device_status.jpg)
-
+![device_status](./output/on_off.jpg)
+![device_status](./output/off_off.jpg)
+![device_status](./output/off_on.jpg)
+![device_status](./output/off_off.jpg)
 ## ✨ Key Features
 
 - Password-based access control
