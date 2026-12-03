@@ -135,23 +135,25 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 
 ### Password
 ![Pass Fail](./output/pwd_fail.png)
+### Password Success
+![Pass_Success](./output/pwd_success.png)
 ### New Password
 ![Pass new](./output/new_pass.png)
 ### Lab Access Denied
 ![Lab_Denied](./output/access_denied.png)
-
-### Password Success
-![Pass_Success](./output/pwd_success.png)
-
 ### Emergency
 ![Emergency](./output/emergency.png)
-
 ### RTC 
 ![RTC](./output/rtc_.png)
-
+![RTC](./output/date_rtc.png)
+![RTC](./output/rtc1.png)
+![RTC](./output/rtc2.png)
+![RTC](./output/rtc2_1.png)
+![RTC](./output/rtc2_2.png)
 ### RTC Hour
 ![RTC_hour](./output/hr.png)
-
+![RTC_hour](./output/hr_.png)
+![RTC_hour](./output/invalid_hr.png)
 ### RTC Sec
 ![RTC_sec](./output/sec.png)
 ![RTC_sec](./output/sec_.png)
