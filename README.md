@@ -140,6 +140,8 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 ### Welcome
 ![Pass_succ](./output/welcome.png)
 ![Pass_Success](./output/access_grant.png)
+### Live RTC
+![RTC](./output/rtc_time.png)
 ### New Password
 ![Pass new](./output/new_pass.png)
 ### Lab Access Denied
@@ -161,6 +163,10 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 ![RTC_sec](./output/sec.png)
 ![RTC_sec](./output/sec_.png)
 ![RTC_sec](./output/invalid_sec.png)
+### RTC Year
+![RTC_sec](./output/year.png)
+![RTC_sec](./output/year_.png)
+![RTC_sec](./output/year_invalid.png)
 ### Device Status
 ![device_status](./output/on_off.jpeg)
 ![device_status](./output/off_off.jpeg)
