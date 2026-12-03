@@ -155,6 +155,16 @@ Two external interrupts are implemented in the LPC2148 to handle specific system
 ![RTC](./output/rtc1.png)
 ![RTC](./output/rtc2_1.png)
 ![RTC](./output/rtc2_2.png)
+### RTC Start Time
+![RTC_hour](./output/start_hr.png)
+![RTC_hour](./output/min_start.png)
+![RTC_hour](./output/sec_start.png)
+### RTC End Time
+![RTC_hour](./output/hr_end.png)
+![RTC_hour](./output/min_end.png)
+![RTC_hour](./output/sec_end.png)
+### Out Of Boundary
+![Lab_Denied](./output/bound_check_over.png)
 ### RTC Hour
 ![RTC_hour](./output/hr.png)
 ![RTC_hour](./output/hr_.png)
